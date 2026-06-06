@@ -65,6 +65,29 @@
             opacity: 0.6;
         }
 
+        /* Decorative DNA helix in header */
+        .header-decoration {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.08;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+        }
+
+        .header-decoration-left {
+            position: absolute;
+            left: 5%;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            opacity: 0.08;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+        }
+
         header h1 {
             position: relative;
             font-size: 3.2rem;
@@ -116,6 +139,10 @@
             transform: translateY(-1px);
         }
 
+        .lang-icon {
+            font-size: 1.1rem;
+        }
+
         /* Layout */
         .main-container {
             max-width: 1280px;
@@ -141,6 +168,34 @@
             transition: var(--transition);
         }
 
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #38bdf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(12, 74, 110, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-avatar::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0.6;
+        }
+
         .author-sidebar h2 {
             font-size: 1.25rem;
             font-weight: 700;
@@ -148,6 +203,9 @@
             margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 2px solid var(--accent-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .author-sidebar p {
@@ -192,10 +250,15 @@
             color: var(--text-muted);
             margin-bottom: 14px;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .sidebar-tag {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             padding: 6px 14px;
             background: var(--bg-secondary);
             color: var(--text-secondary);
@@ -213,6 +276,10 @@
             color: var(--accent);
             border-color: #bae6fd;
             transform: translateY(-1px);
+        }
+
+        .tag-icon {
+            font-size: 0.9rem;
         }
 
         /* Main Content */
@@ -246,6 +313,11 @@
             border-radius: 2px;
         }
 
+        .section-icon {
+            font-size: 1.4rem;
+            opacity: 0.8;
+        }
+
         /* Tags Container */
         .tags-container {
             display: flex;
@@ -271,6 +343,9 @@
             border: 1px solid var(--border);
             outline: none;
             font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .category-tag:hover {
@@ -284,6 +359,10 @@
             color: #fff;
             border-color: var(--accent);
             box-shadow: 0 4px 12px rgba(12, 74, 110, 0.2);
+        }
+
+        .cat-icon {
+            font-size: 1rem;
         }
 
         /* Articles Grid */
@@ -337,7 +416,9 @@
         }
 
         .article-tag {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             padding: 4px 12px;
             background: var(--accent-light);
             color: var(--accent);
@@ -363,6 +444,15 @@
             line-height: 1.4;
             font-weight: 600;
             letter-spacing: -0.01em;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .article-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
         .article-card .abstract {
@@ -414,6 +504,13 @@
             font-size: 0.8rem;
             color: var(--text-muted);
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-icon {
+            font-size: 0.9rem;
         }
 
         /* Additional Works */
@@ -433,6 +530,9 @@
             margin-bottom: 24px;
             padding-bottom: 12px;
             border-bottom: 2px solid var(--accent-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .additional-works-list {
@@ -451,10 +551,25 @@
             flex-direction: column;
             gap: 4px;
             transition: var(--transition);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .additional-works-list li::before {
+            content: '📄';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.5;
         }
 
         .additional-works-list li:hover {
-            padding-left: 4px;
+            padding-left: 24px;
+        }
+
+        .additional-works-list li:hover::before {
+            opacity: 1;
         }
 
         .additional-works-list li:last-child {
@@ -530,15 +645,30 @@
             justify-content: space-between;
             align-items: baseline;
             transition: var(--transition);
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .more-articles-list li::before {
+            content: '🔬';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            font-size: 1rem;
+            opacity: 0.4;
         }
 
         .more-articles-list li:hover {
-            padding-left: 8px;
+            padding-left: 32px;
             background: var(--bg-secondary);
             margin: 0 -16px;
-            padding-left: 16px;
+            padding-left: 32px;
             padding-right: 16px;
             border-radius: var(--radius-sm);
+        }
+
+        .more-articles-list li:hover::before {
+            opacity: 0.8;
         }
 
         .more-articles-list a {
@@ -559,21 +689,55 @@
             margin-left: 16px;
             white-space: nowrap;
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         /* About Page Content */
+        .about-header-visual {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #38bdf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(12, 74, 110, 0.2);
+            flex-shrink: 0;
+        }
+
         #full-about-content h3 {
             font-size: 1.2rem;
             color: var(--accent);
             margin-top: 24px;
             margin-bottom: 12px;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         #full-about-content p {
             margin-bottom: 16px;
             color: var(--text-secondary);
             line-height: 1.8;
+        }
+
+        .about-icon {
+            font-size: 1.1rem;
         }
 
         /* Footer */
@@ -585,6 +749,25 @@
             border-top: 1px solid var(--border);
             margin-top: 80px;
             background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .footer-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            opacity: 0.4;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+            opacity: 0.3;
         }
 
         /* Scroll Reveal Animation */
@@ -597,6 +780,19 @@
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* Empty state illustration */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
         }
 
         /* Responsive */
@@ -617,6 +813,10 @@
             
             .additional-works-list {
                 columns: 1;
+            }
+            
+            .header-decoration, .header-decoration-left {
+                display: none;
             }
         }
 
@@ -660,23 +860,48 @@
                 padding: 8px 14px;
                 font-size: 0.8rem;
             }
-        }
-
-        /* Loading state */
-        .skeleton {
-            background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border) 50%, var(--bg-secondary) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius: var(--radius-sm);
-        }
-
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+            
+            .about-header-visual {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .about-avatar-large {
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- DNA Helix Decorations -->
+    <svg class="header-decoration" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 20 Q50 35 70 20" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 35 Q50 50 70 35" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 50 Q50 65 70 50" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 65 Q50 80 70 65" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <line x1="30" y1="20" x2="30" y2="80" stroke="white" stroke-width="2" opacity="0.3"/>
+        <line x1="70" y1="20" x2="70" y2="80" stroke="white" stroke-width="2" opacity="0.3"/>
+        <circle cx="30" cy="20" r="3" fill="white" opacity="0.6"/>
+        <circle cx="70" cy="35" r="3" fill="white" opacity="0.6"/>
+        <circle cx="30" cy="50" r="3" fill="white" opacity="0.6"/>
+        <circle cx="70" cy="65" r="3" fill="white" opacity="0.6"/>
+        <circle cx="30" cy="80" r="3" fill="white" opacity="0.6"/>
+    </svg>
+
+    <svg class="header-decoration-left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 20 Q50 35 70 20" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 35 Q50 50 70 35" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 50 Q50 65 70 50" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M30 65 Q50 80 70 65" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+        <line x1="30" y1="20" x2="30" y2="80" stroke="white" stroke-width="2" opacity="0.3"/>
+        <line x1="70" y1="20" x2="70" y2="80" stroke="white" stroke-width="2" opacity="0.3"/>
+        <circle cx="30" cy="20" r="3" fill="white" opacity="0.6"/>
+        <circle cx="70" cy="35" r="3" fill="white" opacity="0.6"/>
+        <circle cx="30" cy="50" r="3" fill="white" opacity="0.6"/>
+        <circle cx="70" cy="65" r="3" fill="white" opacity="0.6"/>
+        <circle cx="30" cy="80" r="3" fill="white" opacity="0.6"/>
+    </svg>
 
     <header>
         <h1 id="page-title">李娟博士科普作品集</h1>
@@ -685,6 +910,7 @@
 
     <div class="lang-toggle">
         <button id="langBtn" onclick="toggleLanguage()">
+            <span class="lang-icon">🌐</span>
             <span>English</span>
         </button>
     </div>
@@ -694,7 +920,7 @@
 
         <main>
             <div class="section-header">
-                <h2 id="section-featured">精选文章</h2>
+                <h2 id="section-featured"><span class="section-icon">✨</span>精选文章</h2>
             </div>
             
             <div class="tags-container" id="tags-container"></div>
@@ -702,7 +928,7 @@
             <div class="full-articles-container" id="full-articles-container"></div>
 
             <div class="additional-works reveal">
-                <h3 id="additional-works-title">更多作品</h3>
+                <h3 id="additional-works-title"><span class="section-icon">📚</span>更多作品</h3>
                 <ul class="additional-works-list" id="additional-works-list"></ul>
             </div>
         </main>
@@ -712,19 +938,52 @@
         <a href="javascript:void(0)" class="back-btn" onclick="showMainPage()">← <span id="back-text">返回主页</span></a>
         <h2 id="category-title">分类：</h2>
         <ul class="more-articles-list" id="category-list"></ul>
+        
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-state-icon">🔍</div>
+            <p id="empty-text">该分类下暂无文章</p>
+        </div>
     </div>
 
     <div class="about-full-page" id="about-full-page">
         <a href="javascript:void(0)" class="back-btn" onclick="showMainPage()">← <span id="about-back-text">返回主页</span></a>
-        <h2 id="full-about-title">作者简介</h2>
+        <div class="about-header-visual">
+            <div class="about-avatar-large">👩‍🔬</div>
+            <div>
+                <h2 id="full-about-title">作者简介</h2>
+                <p style="color: var(--text-muted); margin: 0;" id="about-subtitle">Science Communicator & Researcher</p>
+            </div>
+        </div>
         <div id="full-about-content"></div>
     </div>
 
     <footer>
+        <div class="footer-line"></div>
+        <div class="footer-decoration">
+            <span>🧬</span>
+            <span>🔬</span>
+            <span>🧪</span>
+            <span>🧠</span>
+            <span>💊</span>
+        </div>
         <p id="footer-text">&copy; 2026 Juan Li 博士 / All Rights Reserved</p>
     </footer>
 
     <script>
+        // Category icon mapping
+        const categoryIcons = {
+            '生命科学': '🧬',
+            'Life Science': '🧬',
+            '生物医药': '💊',
+            'Biomedicine': '💊',
+            '健康政策': '🏥',
+            'Health Policy': '🏥',
+            '医疗技术': '🔬',
+            'Medical Technology': '🔬',
+            '人物采访': '🎙️',
+            'Interviews': '🎙️'
+        };
+
         const articlesData = [
             {
                 "zhTitle": "一兴奋就瘫倒的狗改写人类睡眠：发作性睡病与食欲素里程碑发现",
@@ -1172,7 +1431,7 @@
                 "title": "作者介绍",
                 "intro": "李娟博士拥有生命科学专业博士学位，曾在中国、美国及加拿大从事生物医学基础研究，在国际期刊发表学术论文多篇。她同时深耕科学传播领域，擅长文献综述、证据综合及面向多元受众的科研写作，能将复杂医学研究转化为清晰易懂的内容。",
                 "full": `
-                    <h3>个人简介</h3>
+                    <h3><span class="about-icon">🎓</span>个人简介</h3>
                     <p>李娟博士是一位兼具深厚科研背景与丰富科学传播经验的生命科学学者。</p>
                     <p>她曾在中国、美国及加拿大顶尖科研院所从事生物医学基础研究，在国际同行评审期刊发表学术论文多篇。</p>
                     <p>在科学传播领域，她联合创办了一家专注于健康科普的科技媒体机构，担任主编数年，带领团队为研究人员、临床医生及公众制作基于证据的科普文章、可视化内容与教育素材，并与学术期刊及科研机构建立合作关系。她还主持了中国科学技术协会及中国科学院资助的多项科学传播项目。最近几年，她以独立科学传播写作顾问身份持续活跃于该领域，服务于多元受众群体，包括学术界、医疗界及政策制定者。</p>
@@ -1183,7 +1442,7 @@
                 "title": "About the Author",
                 "intro": "Dr. Juan Li holds a PhD in Developmental Biology and Immunology and has conducted biomedical research in China, the United States, and Canada, with multiple publications in international peer-reviewed journals. She has also built a distinguished career in science communication, specializing in literature review, evidence synthesis, and research writing for academic, clinical, policy, and public audiences.",
                 "full": `
-                    <h3>About Dr. Li</h3>
+                    <h3><span class="about-icon">🎓</span>About Dr. Li</h3>
                     <p>Dr. Juan Li is a life scientist and science communicator with a strong foundation in biomedical research and extensive experience in evidence-based science writing. </p>
                     <p>Dr. Li held research positions at top-tier university and institutes across China, US and Canada, where she conducted fundamental biomedical research and published multiple articles in international peer-reviewed journals.</p>
                     <p>Dr. Li subsequently transitioned into science communication, co-founding a healthcare science media company where she served as Chief Editor for over six years. In this role, she led a team in producing evidence-based articles, visual content, and educational materials for researchers, clinicians, and the general public, while building collaborative partnerships with academic journals and research institutions. She also directed science communication projects funded by the China Association for Science and Technology and the Chinese Academy of Sciences. In recent years, she has continued to work as an independent science communication consultant, serving diverse audiences that include academic researchers, healthcare professionals, and policy stakeholders.</p>
@@ -1202,12 +1461,14 @@
         function renderPage() {
             document.getElementById('page-title').innerText = currentLang === 'zh' ? '李娟博士科学传播作品集' : 'Dr. Juan Li\'s Science Portfolio';
             document.getElementById('page-subtitle').innerText = currentLang === 'zh' ? '专注生物医学和健康政策前沿' : 'Focusing on Biomedical Frontiers & Health Policy';
-            document.getElementById('langBtn').innerHTML = currentLang === 'zh' ? '<span>English</span>' : '<span>中文版</span>';
-            document.getElementById('section-featured').innerText = currentLang === 'zh' ? '精选文章' : 'Featured Articles';
-            document.getElementById('additional-works-title').innerText = currentLang === 'zh' ? '更多作品' : 'More Works';
+            document.getElementById('langBtn').innerHTML = currentLang === 'zh' ? '<span class="lang-icon">🌐</span><span>English</span>' : '<span class="lang-icon">🌐</span><span>中文版</span>';
+            document.getElementById('section-featured').innerHTML = currentLang === 'zh' ? '<span class="section-icon">✨</span>精选文章' : '<span class="section-icon">✨</span>Featured Articles';
+            document.getElementById('additional-works-title').innerHTML = currentLang === 'zh' ? '<span class="section-icon">📚</span>更多作品' : '<span class="section-icon">📚</span>More Works';
             document.getElementById('footer-text').innerHTML = currentLang === 'zh' ? '&copy; 2026 Juan Li 博士 / All Rights Reserved' : '&copy; 2026 Dr. Juan Li / All Rights Reserved';
             document.getElementById('back-text').innerText = currentLang === 'zh' ? '返回主页' : 'Back to Home';
             document.getElementById('about-back-text').innerText = currentLang === 'zh' ? '返回主页' : 'Back to Home';
+            document.getElementById('about-subtitle').innerText = currentLang === 'zh' ? '科学传播者 & 研究者' : 'Science Communicator & Researcher';
+            document.getElementById('empty-text').innerText = currentLang === 'zh' ? '该分类下暂无文章' : 'No articles in this category';
 
             renderAuthorSidebar();
             renderCategoryTags();
@@ -1227,13 +1488,17 @@
             ])].filter(Boolean).sort();
             
             document.getElementById('about-content').innerHTML = `
+                <div class="author-avatar">👩‍🔬</div>
                 <h2>${about.title}</h2>
                 <p>${about.intro}</p>
-                <a href="javascript:void(0)" class="more-about-btn" onclick="showAboutFull()">${currentLang === 'zh' ? '详细介绍' : 'Detailed Introduction'}</a>
+                <a href="javascript:void(0)" class="more-about-btn" onclick="showAboutFull()">
+                    <span>🔍</span>
+                    <span>${currentLang === 'zh' ? '详细介绍' : 'Detailed Introduction'}</span>
+                </a>
                 
                 <div class="sidebar-tags">
-                    <h3>${currentLang === 'zh' ? '合作媒体' : 'Media Partners'}</h3>
-                    ${allMedia.map(media => `<span class="sidebar-tag" onclick="showMedia('${media}')">${media}</span>`).join('')}
+                    <h3><span class="tag-icon">📰</span>${currentLang === 'zh' ? '合作媒体' : 'Media Partners'}</h3>
+                    ${allMedia.map(media => `<span class="sidebar-tag" onclick="showMedia('${media}')"><span class="tag-icon">🏛️</span>${media}</span>`).join('')}
                 </div>
             `;
         }
@@ -1254,7 +1519,8 @@
             allTags.forEach(tag => {
                 const btn = document.createElement('button');
                 btn.className = 'category-tag';
-                btn.innerText = tag;
+                const icon = categoryIcons[tag] || '📑';
+                btn.innerHTML = `<span class="cat-icon">${icon}</span>${tag}`;
                 btn.onclick = () => showCategory(tag);
                 tagsContainer.appendChild(btn);
             });
@@ -1274,23 +1540,29 @@
                 const isInterview = article.isInterview || false;
                 const interviewTag = currentLang === 'zh' ? '人物采访' : 'Interviews';
                 const mainTag = currentLang === 'zh' ? article.zhTag : article.enTag;
+                const mainIcon = categoryIcons[mainTag] || '📑';
                 
                 card.innerHTML = `
                     <div class="article-card-header">
-                        <span class="article-tag" onclick="showCategory('${mainTag}')">${mainTag}</span>
-                        ${isInterview ? `<span class="article-tag" onclick="showCategory('${interviewTag}')">${interviewTag}</span>` : ''}
+                        <span class="article-tag" onclick="showCategory('${mainTag}')"><span>${mainIcon}</span>${mainTag}</span>
+                        ${isInterview ? `<span class="article-tag" onclick="showCategory('${interviewTag}')">🎙️${interviewTag}</span>` : ''}
                     </div>
-                    <h4>${currentLang === 'zh' ? article.zhTitle : article.enTitle}</h4>
+                    <h4><span class="article-icon">${mainIcon}</span>${currentLang === 'zh' ? article.zhTitle : article.enTitle}</h4>
                     <div class="abstract">${currentLang === 'zh' ? article.zhAbstract : article.enAbstract}</div>
                     <div class="article-card-footer">
                         <a href="${article.link}" target="_blank" class="read-more">${currentLang === 'zh' ? '阅读全文' : 'Read Full Article'}</a>
-                        <div class="meta-info">${article.date} · ${article.media}</div>
+                        <div class="meta-info">
+                            <span class="meta-icon">📅</span>
+                            <span>${article.date}</span>
+                            <span style="margin: 0 4px;">·</span>
+                            <span class="meta-icon">📰</span>
+                            <span>${article.media}</span>
+                        </div>
                     </div>
                 `;
                 container.appendChild(card);
             });
 
-            // Trigger scroll reveal
             setTimeout(() => {
                 document.querySelectorAll('.reveal').forEach(el => {
                     el.classList.add('active');
@@ -1353,14 +1625,19 @@
             const allItems = [...mainItems, ...additionalItems];
             allItems.sort((a, b) => (b.date && a.date) ? new Date(b.date) - new Date(a.date) : 0);
             
-            allItems.forEach(item => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <a href="${item.link}" ${item.link !== '#' ? 'target="_blank"' : ''}>${item.title}</a>
-                    ${item.date ? `<span class="article-meta">${item.date}</span>` : ''}
-                `;
-                list.appendChild(li);
-            });
+            if (allItems.length === 0) {
+                document.getElementById('empty-state').style.display = 'block';
+            } else {
+                document.getElementById('empty-state').style.display = 'none';
+                allItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <a href="${item.link}" ${item.link !== '#' ? 'target="_blank"' : ''}>${item.title}</a>
+                        ${item.date ? `<span class="article-meta"><span class="meta-icon">📅</span>${item.date}</span>` : ''}
+                    `;
+                    list.appendChild(li);
+                });
+            }
             
             window.scrollTo(0, 0);
         }
@@ -1396,14 +1673,19 @@
             const allItems = [...mainItems, ...additionalItems];
             allItems.sort((a, b) => (b.date && a.date) ? new Date(b.date) - new Date(a.date) : 0);
             
-            allItems.forEach(item => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <a href="${item.link}" ${item.link !== '#' ? 'target="_blank"' : ''}>${item.title}</a>
-                    ${item.date ? `<span class="article-meta">${item.date}</span>` : ''}
-                `;
-                list.appendChild(li);
-            });
+            if (allItems.length === 0) {
+                document.getElementById('empty-state').style.display = 'block';
+            } else {
+                document.getElementById('empty-state').style.display = 'none';
+                allItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <a href="${item.link}" ${item.link !== '#' ? 'target="_blank"' : ''}>${item.title}</a>
+                        ${item.date ? `<span class="article-meta"><span class="meta-icon">📅</span>${item.date}</span>` : ''}
+                    `;
+                    list.appendChild(li);
+                });
+            }
             
             window.scrollTo(0, 0);
         }
@@ -1421,22 +1703,12 @@
             document.getElementById('main-page').style.display = 'grid';
             window.scrollTo(0, 0);
             
-            // Re-trigger reveal animations
             setTimeout(() => {
                 document.querySelectorAll('.reveal').forEach(el => {
                     el.classList.add('active');
                 });
             }, 100);
         }
-
-        // Intersection Observer for scroll animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
 
         renderPage();
     </script>
